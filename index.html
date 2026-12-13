@@ -543,12 +543,16 @@ body:has(#arch-modal[open]) { overflow:hidden; }
 }
 
 /* 创作与随笔 */
-.garden-heading-space { min-height:2.25rem; }
-.blank-visual::after { content:""; display:block; height:3rem; }
-#expandable-notes-list { min-height:4.5rem; }
-.empty-garden .bento-card::before { display:none; }
-.empty-garden .bento-card:hover { border-color:rgba(255,255,255,.08); }
-
+.project-key-mark { width:48px; padding:10px 0; text-align:center; color:#4efac0; border:1px solid #ffffff26; border-radius:6px; }
+[data-repo],.project-tag,.published-note { min-width:0; overflow-wrap:anywhere; }
+.published-note { border-bottom:1px solid #ffffff24; }
+.published-note summary { display:flex; gap:18px; align-items:baseline; cursor:pointer; padding:20px 0; list-style:none; }
+.published-note summary::-webkit-details-marker { display:none; }
+.published-note time { flex-shrink:0; color:#aaaeba; font-size:12px; }
+.published-note summary::after { margin-left:auto; content:'+'; color:#67ecda; }
+.published-note[open] summary::after { content:'−'; }
+.published-note p { color:#c5c7d2; white-space:pre-wrap; line-height:1.9; margin:0 0 24px; max-width:72ch; }
+@media(max-width:480px) { .published-note summary { gap:10px; } }
 /* 减少动态效果 */
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; }
@@ -618,7 +622,6 @@ body:has(#arch-modal[open]) { overflow:hidden; }
         <a href="#sec-overview" aria-current="location"><span class="directory-tick" aria-hidden="true"></span><span class="directory-title">个人介绍</span></a>
         <a href="#sec-projects"><span class="directory-tick" aria-hidden="true"></span><span class="directory-title">我的<wbr>公开项目</span></a>
         <a href="#sec-calendar"><span class="directory-tick" aria-hidden="true"></span><span class="directory-title">我的<wbr>日程表</span></a>
-        <a href="#sec-creations"><span class="directory-tick" aria-hidden="true"></span><span class="directory-title">创作与随笔</span></a>
         <span class="directory-marker" aria-hidden="true"></span>
       </nav>
     </aside>
@@ -959,30 +962,6 @@ body:has(#arch-modal[open]) { overflow:hidden; }
           <a class="bento-card calendar-portal p-6 sm:p-7" href="https://47.120.32.27/#calendar" target="_blank" rel="noopener noreferrer"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjREJGRjMxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYgMTYpIHNjYWxlKDAuNzUpIj48cGF0aCBmaWxsPSIjMTAxMTEwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xIDM0IDM4IDQwIDM0IDcgNjIgMzIgODQgMiA4NiAzNSAxMjAgMjAgMTA0IDUyIDEyNyA2MCAxMDIgNzYgMTE3IDEwNSA4NSA5NSA3MiAxMjUgNTYgMTAwIDI0IDEyMCAzMiA4OSAxIDkxIDI0IDY0WiBNNTQgNDhINjhMNTYgNzhINDJaIE03OCA0OEg5Mkw4MCA3OEg2NloiLz48L2c+PC9zdmc+Cg==" width="52" height="52" alt=""><span class="portal-ident"><strong class="font-display text-lg font-bold text-white">云端日程工作台</strong><span class="text-xs text-zinc-400">课程、任务与比赛日程 · 需要登录</span></span><span class="portal-go font-mono text-xs text-neonMint">打开日程表 ↗</span></a>
         </div>
       </section>
-      <section id="sec-creations" class="scroll-mt-20 space-y-5 rounded-2xl empty-garden" aria-label="创作与随笔">
-        <div class="garden-heading-space" aria-hidden="true"></div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bento-card spotlight-life p-4 flex flex-col justify-between" aria-hidden="true">
-            <div class="blank-visual">
-              <div class="aspect-[16/10] rounded-lg overflow-hidden border border-white/10 bg-zinc-950 relative"></div>
-            </div>
-          </div>
-          <div class="bento-card spotlight-life p-4 flex flex-col justify-between" aria-hidden="true">
-            <div class="blank-visual">
-              <div class="aspect-[16/10] rounded-lg overflow-hidden border border-white/10 bg-zinc-950 relative"></div>
-            </div>
-          </div>
-          <div class="bento-card spotlight-life p-4 flex flex-col justify-between" aria-hidden="true">
-            <div class="blank-visual">
-              <div class="aspect-[16/10] rounded-lg overflow-hidden border border-white/10 bg-zinc-950 relative"></div>
-            </div>
-          </div>
-        </div>
-        <div class="bento-card spotlight-life p-5 sm:p-7" aria-hidden="true">
-          <div class="pb-3 mb-2 border-b border-white/[0.06]"></div>
-          <div id="expandable-notes-list"></div>
-        </div>
-      </section>
       <footer class="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-zinc-500">
         <div>© 2026 tntexploding</div>
         <a href="#sec-overview" class="hover:text-white transition">返回顶部 ↑</a>
@@ -1023,6 +1002,104 @@ body:has(#arch-modal[open]) { overflow:hidden; }
     <script id="agenda-snapshot" type="application/json">{"revision": 0, "entries": []}</script>
     <script id="music-library" type="application/json">[]</script>
     <script>
+// Optional same-origin content. The built-in cards remain usable offline.
+async function loadHomepage() {
+  if (location.protocol === 'file:') return;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    const r = await fetch('./homepage.json', {credentials:'omit',mode:'same-origin',cache:'no-cache',redirect:'error',signal:controller.signal});
+    if (!r.ok) return;
+    const data = await r.json();
+    if (!Number.isSafeInteger(data.revision) || data.revision <= 0) return;
+    const {projects,music,essays,portals} = data;
+    if (![projects,music,essays,portals].every(Array.isArray)) return;
+    const safe = s => {
+      const u = new URL(s);
+      if (u.protocol!=='https:' || u.password || u.username) throw new Error('地址无效');
+      return u;
+    };
+    for (const p of projects) if (safe(p.url).host !== 'github.com'||!Array.isArray(p.tags)) return;
+    for (const t of music) safe(t.src);
+    for (const p of portals) safe(p.url);
+
+    const el = (tag, cls, content) => {
+      const e=document.createElement(tag);
+      e.className=cls;
+      if (content!==undefined) e.textContent=content;
+      return e;
+    };
+    const grid = document.getElementById('projects-bento-grid');
+    const originals = [...grid.querySelectorAll('[data-repo]')];
+    const filters = document.querySelector('[data-proj-filter]').parentElement;
+    const buttons = ['ALL',...new Set(projects.map(p=>p.language))].map(language=>{
+      const button = filters.firstElementChild.cloneNode(false);
+      button.dataset.projFilter = language;
+      button.textContent = language==='ALL'?'全部 ('+projects.length+')':language;
+      button.setAttribute('aria-pressed',String(language==='ALL'));
+      return button;
+    });
+    const cards = projects.map(p=>{
+      const card = (originals.find(c=>c.classList.contains('spotlight-life')===(p.language!=='TypeScript')) || originals[0]).cloneNode(true);
+      Object.assign(card.dataset,{repo:p.name,language:p.language,stars:p.stars,forks:p.forks,license:p.license||'—',detail:p.detail||p.summary});
+      const badge = card.querySelector('span');
+      badge.replaceChildren(badge.firstElementChild,p.language);
+      card.querySelector('h3').textContent=p.name;
+      const summary=card.querySelector('p');
+      summary.textContent=p.summary;
+      summary.nextElementSibling.textContent='★ '+p.stars+(p.stars===1?' star':' stars');
+      const link=card.querySelector('[data-details]');
+      link.previousElementSibling.replaceChildren(...p.tags.map(tag=>el('span','project-tag',tag)));
+      link.href=p.url;
+      link.setAttribute('aria-label','查看 '+p.name+' 项目详情');
+      return card;
+    });
+    filters.replaceChildren(...buttons);
+    filters.hidden=!projects.length;
+    grid.replaceChildren(...cards,document.getElementById('more-projects'));
+    document.getElementById('music-library').textContent=JSON.stringify(music);
+    if (portals.length) {
+      const section=document.getElementById('sec-calendar');
+      const title='工作台与比赛';
+      section.querySelector('h2').textContent=title;
+      section.querySelector('.font-mono').textContent='03 // WORKSPACE';
+      document.querySelector('a[href="#sec-calendar"] .directory-title').textContent=title;
+      for (const p of portals) {
+        const link=el('a','bento-card calendar-portal p-6 sm:p-7');
+        Object.assign(link,{href:p.url,target:'_blank',rel:'noopener noreferrer'});
+        const info=el('span','portal-ident');
+        info.append(el('strong','font-display text-lg text-white',p.title),el('small','text-xs text-zinc-400',p.summary));
+        link.append(el('span','project-key-mark font-mono','KEY'),info,el('span','portal-go text-neonCyan','验证进入 ↗'));
+        document.getElementById('workbench-entries').append(link);
+      }
+    }
+    if (essays.length) {
+      const section=el('section','scroll-mt-20 space-y-5');
+      section.id='sec-creations';
+      section.setAttribute('aria-label','创作与随笔');
+      const title=el('div','');
+      title.append(el('div','font-mono text-xs text-neonMint mb-1','04 // NOTES'),el('h2','font-display text-xl sm:text-2xl font-bold text-white','创作与随笔'));
+      const notes=el('div','published-notes');
+      for (const entry of essays) {
+        const item=el('details','published-note');
+        const summary=el('summary','');
+        summary.append(el('time','font-mono',entry.date),el('strong','text-white',entry.title));
+        item.append(summary,el('p','',entry.body));
+        notes.append(item);
+      }
+      section.append(title,notes);
+      document.getElementById('sec-calendar').after(section);
+      const entry=el('a','');
+      entry.href='#sec-creations';
+      const tick=el('span','directory-tick');
+      tick.setAttribute('aria-hidden','true');
+      entry.append(tick,el('span','directory-title','创作与随笔'));
+      document.querySelector('.directory-marker').before(entry);
+      if(location.hash==='#sec-creations')section.scrollIntoView();
+    }
+  } catch { /* The standalone version is already visible. */ }
+  finally { clearTimeout(timer); }
+}
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
@@ -1763,12 +1840,14 @@ body:has(#arch-modal[open]) { overflow:hidden; }
     audio.volume = .65;
     choose(tracks.length ? 0 : -1);
   }
-  setUpDirectory();
-  setUpProjects();
   setUpActivity();
   setUpLighting();
   setUpAgenda();
-  setUpPlayer();
+  loadHomepage().finally(() => {
+    setUpDirectory();
+    setUpProjects();
+    setUpPlayer();
+  });
 })();
 </script>
   </body>
